@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSystem Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080B12;
+    --bg2: #0C101A;
+    --bg3: #10151F;
+    --accent: #3D7FFF;
+    --accent-glow: rgba(61, 127, 255, 0.15);
+    --red: #F87171;
+    --red-glow: rgba(248, 113, 113, 0.18);
+    --blue: #3D7FFF;
+    --blue-glow: rgba(61, 127, 255, 0.18);
+    --yellow: #FBBF24;
+    --yellow-glow: rgba(251, 191, 36, 0.18);
+    --text: #E8EEF8;
+    --muted: #6B7E9A;
+    --card: rgba(255,255,255,0.03);
+    --border: rgba(255,255,255,0.07);
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    backdrop-filter: blur(16px);
+    background: rgba(8,14,26,0.85);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Sora', sans-serif;
+    font-weight: 800; font-size: 20px; letter-spacing: -0.5px;
+    color: var(--white);
+  }
+  .logo span { color: var(--accent); }
+  .nav-pill {
+    background: var(--blue);
+    color: #000;
+    font-family: 'Sora', sans-serif;
+    font-weight: 600; font-size: 13px;
+    padding: 10px 22px; border-radius: 100px; border: none; cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .nav-pill:hover { transform: translateY(-1px); box-shadow: 0 0 20px rgba(61,127,255,.4); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 60% 50% at 75% 35%, rgba(248,113,113,0.08) 0%, transparent 65%),
+                radial-gradient(ellipse 50% 45% at 20% 75%, rgba(61,127,255,0.07) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    opacity: 0.4;
+  }
+  .hero-inner {
+    position: relative; z-index: 1;
+    max-width: 1100px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(61,127,255,0.10); border: 1px solid rgba(61,127,255,0.28);
+    border-radius: 100px; padding: 6px 16px; margin-bottom: 24px;
+    font-size: 12px; font-weight: 500; color: var(--blue); letter-spacing: .5px;
+    text-transform: uppercase;
+    animation: fadeUp .7s ease both;
+  }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue);
+    box-shadow: 0 0 8px var(--blue); }
+  .hero-title {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 800; line-height: 1.1; letter-spacing: -1.5px;
+    animation: fadeUp .7s .1s ease both;
+  }
+  .hero-title .line2 { color: var(--blue); }
+  .hero-sub {
+    margin-top: 20px; font-size: 16px; color: var(--muted); max-width: 480px;
+    line-height: 1.75;
+    animation: fadeUp .7s .2s ease both;
+  }
+  .hero-cta {
+    margin-top: 36px; display: flex; gap: 16px; align-items: center;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .btn-primary {
+    background: var(--blue); color: #000;
+    font-family: 'Sora', sans-serif; font-weight: 700; font-size: 14px;
+    padding: 14px 28px; border-radius: 100px; border: none; cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 28px rgba(61,127,255,.45); }
+  .btn-ghost {
+    color: var(--text); font-family: 'Sora', sans-serif; font-weight: 500; font-size: 14px;
+    background: none; border: 1px solid var(--border); padding: 14px 28px; border-radius: 100px;
+    cursor: pointer; transition: border-color .2s, background .2s;
+  }
+  .btn-ghost:hover { border-color: var(--blue); background: var(--blue-glow); }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative; animation: fadeUp .9s .25s ease both;
+  }
+  .hero-card-stack {
+    position: relative; width: 100%; height: 340px;
+  }
+  .hcard {
+    position: absolute;
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px 24px;
+    transition: transform .3s;
+  }
+  .hcard:nth-child(1) { width: 240px; top: 0; left: 50%; transform: translateX(-50%) rotate(-6deg); }
+  .hcard:nth-child(2) { width: 260px; top: 50px; left: 50%; transform: translateX(-70%) rotate(-2deg); z-index: 2; }
+  .hcard:nth-child(3) { width: 250px; top: 80px; left: 50%; transform: translateX(-20%) rotate(4deg); z-index: 1; }
+  .hcard-tag {
+    font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .8px;
+    padding: 4px 10px; border-radius: 100px; margin-bottom: 10px; display: inline-block;
+  }
+  .tag-essencial { background: rgba(61,127,255,0.12); color: var(--blue); border: 1px solid rgba(61,127,255,0.25); }
+  .tag-pratica { background: rgba(248,113,113,0.12); color: var(--red); border: 1px solid rgba(248,113,113,0.25); }
+  .tag-webinar { background: rgba(251,191,36,0.12); color: var(--yellow); border: 1px solid rgba(251,191,36,0.25); }
+  .hcard-title { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 13px; margin-bottom: 6px; }
+  .hcard-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .hcard-avatar {
+    width: 36px; height: 36px; border-radius: 50%; margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .hero-stat-row {
+    display: flex; gap: 20px; margin-top: 32px; animation: fadeUp .7s .45s ease both;
+  }
+  .stat-pill {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 20px;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .stat-val { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 22px; color: var(--blue); }
+  .stat-lbl { font-size: 12px; color: var(--muted); }
+
+  /* ── SECTIONS COMMONS ── */
+  section { padding: 96px 48px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;
+    color: var(--blue); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Sora', sans-serif; font-weight: 800;
+    font-size: clamp(28px, 4vw, 44px); letter-spacing: -1px; line-height: 1.15;
+  }
+  .section-title span { color: var(--blue); }
+  .section-sub { color: var(--muted); font-size: 16px; margin-top: 14px; max-width: 560px; line-height: 1.75; }
+
+  /* ── INTRO ── */
+  #intro { background: var(--bg2); }
+  .intro-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .intro-highlight-box {
+    background: linear-gradient(135deg, rgba(61,127,255,0.06), rgba(248,113,113,0.04));
+    border: 1px solid rgba(61,127,255,0.18);
+    border-radius: 20px; padding: 32px;
+    margin-top: 28px;
+  }
+  .intro-highlight-box p { font-size: 15px; color: var(--text); line-height: 1.8; }
+  .intro-highlight-box strong { color: var(--blue); }
+  .intro-right { display: flex; flex-direction: column; gap: 16px; }
+  .intro-feature {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px 20px;
+    transition: border-color .2s, transform .2s;
+  }
+  .intro-feature:hover { border-color: rgba(61,127,255,0.28); transform: translateX(4px); }
+  .feature-icon {
+    width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+    background: rgba(61,127,255,0.08);
+  }
+  .feature-text h4 { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .feature-text p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  /* ── COMO FUNCIONA ── */
+  #como-funciona { background: var(--bg); }
+  .steps-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px;
+  }
+  .step-card {
+    background: var(--bg3); border: 1px solid var(--border); border-radius: 20px;
+    padding: 32px 28px; position: relative; overflow: hidden;
+    transition: transform .25s, border-color .25s;
+  }
+  .step-card:hover { transform: translateY(-6px); border-color: rgba(61,127,255,0.3); }
+  .step-num {
+    font-family: 'Sora', sans-serif; font-weight: 800; font-size: 64px;
+    color: rgba(255,255,255,0.04); position: absolute; top: 12px; right: 20px;
+    line-height: 1; user-select: none;
+  }
+  .step-icon {
+    width: 52px; height: 52px; border-radius: 16px;
+    background: rgba(61,127,255,0.08);
+    border: 1px solid rgba(61,127,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 20px;
+  }
+  .step-card h3 {
+    font-family: 'Sora', sans-serif; font-weight: 700; font-size: 17px;
+    margin-bottom: 10px; line-height: 1.3;
+  }
+  .step-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+  .step-connector {
+    display: flex; align-items: center; justify-content: center;
+    padding-top: 80px;
+    color: var(--accent); opacity: .4; font-size: 22px;
+  }
+
+  /* ── TRILHAS (O QUE ENCONTRA) ── */
+  #trilhas { background: var(--bg2); }
+  .trilhas-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; margin-bottom: 56px; }
+  .trilhas-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .trilha-card {
+    border-radius: 24px; padding: 36px 32px; position: relative; overflow: hidden;
+    transition: transform .25s;
+  }
+  .trilha-card:hover { transform: translateY(-6px); }
+  .trilha-card.pratica {
+    background: linear-gradient(160deg, #180808, #200A0A);
+    border: 1.5px solid rgba(248,113,113,0.4);
+    box-shadow: 0 0 40px rgba(248,113,113,0.06), inset 0 0 30px rgba(248,113,113,0.03);
+  }
+  .trilha-card.especialista {
+    background: linear-gradient(160deg, #060A18, #090F22);
+    border: 1.5px solid rgba(61,127,255,0.4);
+    box-shadow: 0 0 40px rgba(61,127,255,0.06), inset 0 0 30px rgba(61,127,255,0.03);
+  }
+  .trilha-glow {
+    position: absolute; width: 200px; height: 200px; border-radius: 50%;
+    filter: blur(70px); opacity: .2; top: -40px; right: -40px;
+  }
+  .pratica .trilha-glow { background: var(--red); }
+  .especialista .trilha-glow { background: var(--blue); }
+  .trilha-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    border-radius: 100px; padding: 6px 14px; margin-bottom: 20px;
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .8px;
+  }
+  .pratica .trilha-badge { background: rgba(248,113,113,0.12); color: var(--red); border: 1px solid rgba(248,113,113,0.35); }
+  .especialista .trilha-badge { background: rgba(61,127,255,0.12); color: var(--blue); border: 1px solid rgba(61,127,255,0.35); }
+  .trilha-icon { font-size: 40px; margin-bottom: 16px; }
+  .trilha-card h3 {
+    font-family: 'Sora', sans-serif; font-weight: 800; font-size: 22px;
+    margin-bottom: 10px; line-height: 1.2;
+  }
+  .trilha-card .description {
+    font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 24px;
+  }
+  .trilha-features { display: flex; flex-direction: column; gap: 10px; }
+  .trilha-feature {
+    display: flex; align-items: center; gap: 10px; font-size: 13px; color: #B8C8DC;
+  }
+  .check { width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-size: 10px; flex-shrink: 0; }
+  .pratica .check { background: rgba(248,113,113,0.15); color: var(--red); }
+  .especialista .check { background: rgba(61,127,255,0.15); color: var(--blue); }
+  .trilha-products {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px;
+  }
+  .product-tag {
+    font-size: 11px; font-weight: 500; padding: 4px 12px;
+    border-radius: 100px; background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .trilha-card.em-breve {
+    background: linear-gradient(160deg, #16120A, #1E1808);
+    border: 1.5px solid rgba(251,191,36,0.35);
+    box-shadow: 0 0 40px rgba(251,191,36,0.05), inset 0 0 30px rgba(251,191,36,0.03);
+  }
+  .em-breve-badge { background: rgba(251,191,36,0.12); color: var(--yellow); border: 1px solid rgba(251,191,36,0.35); }
+
+  /* ── O QUE VOCÊ ENCONTRA ── */
+  #encontra { background: var(--bg); }
+  .encontra-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+  .encontra-item {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px 22px;
+    display: flex; gap: 14px; align-items: flex-start;
+    transition: border-color .2s, background .2s;
+  }
+  .encontra-item:hover { border-color: rgba(61,127,255,0.28); background: rgba(61,127,255,0.03); }
+  .encontra-icon {
+    width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+    background: rgba(61,127,255,0.08); display: flex; align-items: center;
+    justify-content: center; font-size: 18px;
+  }
+  .encontra-text h4 { font-family: 'Sora', sans-serif; font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .encontra-text p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  /* ── CTA ── */
+  #cta {
+    background: var(--bg2);
+    padding: 96px 48px;
+  }
+  .cta-inner {
+    max-width: 700px; margin: 0 auto; text-align: center;
+  }
+  .cta-glow {
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(61,127,255,0.12), transparent 70%);
+    margin: 0 auto -100px; position: relative; z-index: 0;
+  }
+  .cta-content { position: relative; z-index: 1; }
+  .cta-inner .section-title { font-size: clamp(28px, 4vw, 42px); }
+  .cta-inner .section-sub { margin: 14px auto 0; text-align: center; }
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; margin-top: 36px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg); border-top: 1px solid var(--border);
+    padding: 32px 48px; text-align: center;
+  }
+  footer .logo { font-size: 16px; margin-bottom: 8px; }
+  footer p { font-size: 12px; color: var(--muted); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* Floating animation for hero cards */
+  @keyframes float1 { 0%,100% { transform: translateX(-50%) rotate(-6deg) translateY(0); } 50% { transform: translateX(-50%) rotate(-6deg) translateY(-8px); } }
+  @keyframes float2 { 0%,100% { transform: translateX(-70%) rotate(-2deg) translateY(0); } 50% { transform: translateX(-70%) rotate(-2deg) translateY(-12px); } }
+  @keyframes float3 { 0%,100% { transform: translateX(-20%) rotate(4deg) translateY(0); } 50% { transform: translateX(-20%) rotate(4deg) translateY(-6px); } }
+  .hcard:nth-child(1) { animation: float1 5s ease-in-out infinite; }
+  .hcard:nth-child(2) { animation: float2 6s ease-in-out infinite; }
+  .hcard:nth-child(3) { animation: float3 4.5s ease-in-out infinite; }
+
+  /* Gradient border animation on hover */
+  .step-card::before {
+    content: ''; position: absolute; inset: 0; border-radius: 20px;
+    background: linear-gradient(135deg, rgba(0,194,168,0), rgba(0,119,255,0));
+    transition: opacity .4s; opacity: 0;
+    pointer-events: none;
+  }
+  .step-card:hover::before { opacity: 1; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    section { padding: 72px 24px; }
+    #hero { padding: 100px 24px 64px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero-visual { display: none; }
+    .intro-grid { grid-template-columns: 1fr; }
+    .steps-row { grid-template-columns: 1fr; }
+    .step-connector { display: none; }
+    .trilhas-intro { grid-template-columns: 1fr; }
+    .trilhas-cards { grid-template-columns: 1fr; }
+    .encontra-grid { grid-template-columns: 1fr 1fr; }
+    .cta-buttons { flex-direction: column; align-items: center; }
+  }
+  @media (max-width: 560px) {
+    .encontra-grid { grid-template-columns: 1fr; }
+    .hero-stat-row { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" style="display:inline-flex;align-items:center;gap:14px;">
+    <svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- outer box -->
+      <rect x="2" y="2" width="48" height="48" rx="9" stroke="white" stroke-width="3"/>
+      <!-- H bars -->
+      <line x1="14" y1="15" x2="14" y2="39" stroke="white" stroke-width="5.5" stroke-linecap="round"/>
+      <line x1="38" y1="15" x2="38" y2="39" stroke="white" stroke-width="5.5" stroke-linecap="round"/>
+      <line x1="14" y1="27" x2="38" y2="27" stroke="white" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- graduation cap board -->
+      <polygon points="26,6 38,11 26,16 14,11" fill="white"/>
+      <!-- cap top -->
+      <rect x="22" y="15" width="8" height="5" rx="1.5" fill="white"/>
+      <!-- tassel -->
+      <line x1="38" y1="11" x2="38" y2="18" stroke="white" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="38" cy="19.5" r="2" fill="white"/>
+    </svg>
+    <div style="display:flex;flex-direction:column;line-height:1.15;">
+      <span style="font-family:'Sora',sans-serif;font-weight:700;font-size:24px;letter-spacing:-0.5px;color:#fff;">System</span>
+      <span style="font-family:'Sora',sans-serif;font-size:10px;letter-spacing:4px;color:#fff;font-weight:400;">ACADEMY <strong style="color:#3D7FFF;font-weight:700;letter-spacing:4px;">CLIENTES</strong></span>
+    </div>
+  </div>
+  <button class="nav-pill">Acessar plataforma →</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge"><span class="badge-dot"></span> Educação para clientes HSystem</div>
+      <h1 class="hero-title">
+        Aprenda mais.<br>
+        <span class="line2">Use melhor.</span><br>
+        Cresça mais.
+      </h1>
+      <p class="hero-sub">
+        O HSystem Academy é a plataforma de treinamento gratuita para clientes HSystem. 
+        Acesse conteúdos práticos, webinars com especialistas e tutoriais sobre todas as soluções que você já contratou.
+      </p>
+      <div class="hero-cta">
+        <button class="btn-primary">Começar agora</button>
+        <button class="btn-ghost">Conhecer os cursos</button>
+      </div>
+      <div class="hero-stat-row">
+        <div class="stat-pill">
+          <span class="stat-val">6+</span>
+          <span class="stat-lbl">Produtos cobertos</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-val">100%</span>
+          <span class="stat-lbl">Gratuito para clientes</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-val">✦</span>
+          <span class="stat-lbl">Conteúdos disponíveis</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card-stack">
+        <div class="hcard">
+          <div class="hcard-tag tag-webinar">Webinar</div>
+          <div class="hcard-avatar">🎙️</div>
+          <div class="hcard-title">Boas práticas com HPrice</div>
+          <div class="hcard-desc">Estratégias de precificação para maximizar receita</div>
+        </div>
+        <div class="hcard">
+          <div class="hcard-tag tag-pratica">HSystem Na Prática</div>
+          <div class="hcard-avatar">▶️</div>
+          <div class="hcard-title">Configurando o HBook do zero</div>
+          <div class="hcard-desc">Módulo 1 · 12 min · Com especialista</div>
+        </div>
+        <div class="hcard">
+          <div class="hcard-tag tag-essencial">Essencial</div>
+          <div class="hcard-avatar">🤖</div>
+          <div class="hcard-title">Introdução ao HAI</div>
+          <div class="hcard-desc">Como ativar e configurar seu assistente IA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-left reveal">
+        <p class="section-label">O que é</p>
+        <h2 class="section-title">O que é o <span>HSystem Academy?</span></h2>
+        <div class="intro-highlight-box">
+          <p>
+            O <strong>HSystem Academy</strong> é o espaço de aprendizado exclusivo para clientes HSystem. 
+            Aqui você encontra conteúdo gratuito, prático e sempre atualizado sobre as soluções que já fazem parte do seu dia a dia — 
+            tudo pensado para te ajudar a usar melhor o que você já contratou e crescer ainda mais com a sua gestão.
+          </p>
+        </div>
+        <p style="margin-top: 20px; font-size: 14px; color: var(--muted); line-height: 1.75;">
+          Não importa se você está começando agora ou quer aprofundar sua gestão: o Academy tem um caminho de aprendizado ideal para cada momento.
+        </p>
+      </div>
+      <div class="intro-right reveal">
+        <div class="intro-feature">
+          <div class="feature-icon">🎯</div>
+          <div class="feature-text">
+            <h4>Conteúdo do seu produto</h4>
+            <p>Só aparece o que é relevante para as soluções que você contratou. Sem ruído, sem conteúdo irrelevante.</p>
+          </div>
+        </div>
+        <div class="intro-feature">
+          <div class="feature-icon">⚡</div>
+          <div class="feature-text">
+            <h4>Treinamentos rápidos e diretos</h4>
+            <p>Módulos curtos que você consegue assistir entre uma tarefa e outra, sem precisar bloquear horas na agenda.</p>
+          </div>
+        </div>
+        <div class="intro-feature">
+          <div class="feature-icon">📅</div>
+          <div class="feature-text">
+            <h4>Webinars ao vivo e gravados</h4>
+            <p>Participe das sessões ao vivo às quartas, 15h, ou assista quando quiser nas gravações disponíveis.</p>
+          </div>
+        </div>
+        <div class="intro-feature">
+          <div class="feature-icon">🆓</div>
+          <div class="feature-text">
+            <h4>100% gratuito para clientes</h4>
+            <p>Nenhum custo adicional. O Academy é um benefício incluso no seu plano HSystem.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="container">
+    <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto;">
+      <p class="section-label">Como funciona</p>
+      <h2 class="section-title">Simples de começar, <span>poderoso para crescer</span></h2>
+      <p class="section-sub" style="margin: 14px auto 0;">Em três passos você já está aprendendo com os especialistas HSystem.</p>
+    </div>
+
+    <div class="steps-row">
+      <div class="step-card reveal">
+        <span class="step-num">01</span>
+        <div class="step-icon">🔐</div>
+        <h3>Acesse com seu cadastro</h3>
+        <p>Use o e-mail cadastrado no seu contrato HSystem para acessar o Academy e a senha enviada no seu e-mail. Rápido e sem complicação.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-num">02</span>
+        <div class="step-icon">🗺️</div>
+        <h3>Escolha sua trilha</h3>
+        <p>Selecione entre HSystem Na Prática ou Aprenda com Especialistas — ou explore as duas ao mesmo tempo, como preferir.</p>
+      </div>
+      <div class="step-card reveal">
+        <span class="step-num">03</span>
+        <div class="step-icon">📈</div>
+        <h3>Aprenda e aplique</h3>
+        <p>Assista aos módulos, tire dúvidas, participe dos webinars ao vivo e comece a aplicar o que aprendeu no mesmo dia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRILHAS -->
+<section id="trilhas">
+  <div class="container">
+    <div class="trilhas-intro reveal">
+      <div>
+        <p class="section-label">🟢 Já disponível no Academy</p>
+        <h2 class="section-title">Conteúdos disponíveis <span>para o seu hotel</span></h2>
+      </div>
+      <p class="section-sub">Veja os conteúdos que já estão disponíveis para você acessar agora — e tem muito mais chegando em breve.</p>
+    </div>
+
+    <div class="trilhas-cards">
+      <!-- HSYSTEM NA PRÁTICA -->
+      <div class="trilha-card pratica reveal">
+        <div class="trilha-glow"></div>
+        <div class="trilha-badge">▶ HSystem Na Prática</div>
+        <div class="trilha-icon">⚡</div>
+        <h3>HSystem Na Prática</h3>
+        <p class="description">
+          Treinamentos rápidos e objetivos sobre cada produto contratado. Aprenda as funcionalidades essenciais em módulos curtos, 
+          pensados para quem tem pouco tempo e precisa de resultado imediato.
+        </p>
+        <div class="trilha-features">
+          <div class="trilha-feature">
+            <span class="check">✓</span> Módulos de 5 a 15 minutos
+          </div>
+          <div class="trilha-feature">
+            <span class="check">✓</span> Passo a passo das principais funcionalidades
+          </div>
+          <div class="trilha-feature">
+            <span class="check">✓</span> Conteúdo dos seus produtos contratados
+          </div>
+          <div class="trilha-feature">
+            <span class="check">✓</span> Progresso salvo automaticamente
+          </div>
+        </div>
+        <div class="trilha-products">
+          <span class="product-tag">HBook</span>
+          <span class="product-tag">HUnit</span>
+          <span class="product-tag">HPrice</span>
+          <span class="product-tag">HAI</span>
+          <span class="product-tag">HCorp</span>
+        </div>
+      </div>
+
+      <!-- APRENDA COM ESPECIALISTAS -->
+      <div class="trilha-card especialista reveal">
+        <div class="trilha-glow"></div>
+        <div class="trilha-badge">🎙 Aprenda com Especialistas</div>
+        <div class="trilha-icon">🎓</div>
+        <h3>Aprenda com Especialistas</h3>
+        <p class="description">
+          Gravações completas dos webinars HSystem Boas Práticas, com dicas avançadas, casos reais e 
+          orientações diretas de quem conhece cada solução em profundidade.
+        </p>
+        <div class="trilha-features">
+          <div class="trilha-feature">
+            <span class="check">✓</span> Gravações dos webinars "HSystem Na Prática"
+          </div>
+          <div class="trilha-feature">
+            <span class="check">✓</span> Boas práticas e casos de uso reais
+          </div>
+          <div class="trilha-feature">
+            <span class="check">✓</span> Novas sessões toda semana (quartas, 15h)
+          </div>
+          <div class="trilha-feature">
+            <span class="check">✓</span> Assista ao vivo ou pela gravação
+          </div>
+        </div>
+        <div class="trilha-products">
+          <span class="product-tag">HBook</span>
+          <span class="product-tag">HPrice</span>
+          <span class="product-tag">HCorp</span>
+          <span class="product-tag">HAI</span>
+        </div>
+      </div>
+      <!-- EM BREVE -->
+      <div class="trilha-card em-breve reveal" style="grid-column: 1 / -1;">
+        <div class="trilha-glow" style="background:#F59E0B;"></div>
+        <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+          <div>
+            <div class="trilha-badge em-breve-badge">🔜 Em breve</div>
+            <div class="trilha-icon" style="margin-bottom:8px;">🏨</div>
+            <h3 style="font-family:'Sora',sans-serif; font-weight:800; font-size:20px; margin-bottom:10px;">Conteúdos sobre Gestão e Negócios</h3>
+            <p style="font-size:14px; color:var(--muted); line-height:1.7; max-width:680px;">
+              Em breve o Academy vai além dos produtos — com conteúdos sobre gestão hoteleira, estratégias de receita, 
+              marketing para meios de hospedagem e muito mais. Tudo para que você use melhor não só as ferramentas, mas o seu negócio.
+            </p>
+          </div>
+          <div class="embreve-tags" style="margin-left:auto; display:flex; flex-direction:column; gap:10px; min-width:200px;">
+            <div class="trilha-feature" style="color:#FDE68A;">
+              <span class="check" style="background:rgba(245,158,11,0.2); color:#F59E0B;">✦</span> Gestão hoteleira
+            </div>
+            <div class="trilha-feature" style="color:#FDE68A;">
+              <span class="check" style="background:rgba(245,158,11,0.2); color:#F59E0B;">✦</span> Estratégias de receita
+            </div>
+            <div class="trilha-feature" style="color:#FDE68A;">
+              <span class="check" style="background:rgba(245,158,11,0.2); color:#F59E0B;">✦</span> Marketing para hospedagem
+            </div>
+            <div class="trilha-feature" style="color:#FDE68A;">
+              <span class="check" style="background:rgba(245,158,11,0.2); color:#F59E0B;">✦</span> E muito mais...
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VOCÊ ENCONTRA -->
+<section id="encontra">
+  <div class="container">
+    <div class="reveal" style="max-width:600px;">
+      <p class="section-label">O que você encontra</p>
+      <h2 class="section-title">Tudo que você precisa <span>em um só lugar</span></h2>
+    </div>
+
+    <div class="encontra-grid">
+      <div class="encontra-item reveal">
+        <div class="encontra-icon">🆓</div>
+        <div class="encontra-text">
+          <h4>Cursos gratuitos</h4>
+          <p>Acesso completo sem custo adicional, incluso no seu plano.</p>
+        </div>
+      </div>
+      <div class="encontra-item reveal">
+        <div class="encontra-icon">🗺️</div>
+        <div class="encontra-text">
+          <h4>Trilhas direcionadas</h4>
+          <p>Percurso estruturado de aprendizado para cada produto.</p>
+        </div>
+      </div>
+      <div class="encontra-item reveal">
+        <div class="encontra-icon">💡</div>
+        <div class="encontra-text">
+          <h4>Dicas exclusivas</h4>
+          <p>Insights práticos de quem usa e configura as soluções todo dia.</p>
+        </div>
+      </div>
+      <div class="encontra-item reveal">
+        <div class="encontra-icon">👩‍💼</div>
+        <div class="encontra-text">
+          <h4>Especialistas preparados</h4>
+          <p>Conteúdo criado e apresentado pela equipe HSystem.</p>
+        </div>
+      </div>
+      <div class="encontra-item reveal">
+        <div class="encontra-icon">🔄</div>
+        <div class="encontra-text">
+          <h4>Conteúdo sempre atualizado</h4>
+          <p>Novos módulos e webinars adicionados regularmente.</p>
+        </div>
+      </div>
+      <div class="encontra-item reveal">
+        <div class="encontra-icon">⭐</div>
+        <div class="encontra-text">
+          <h4>Pesquisa de satisfação</h4>
+          <p>Sua opinião molda os próximos conteúdos do Academy.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="cta-glow"></div>
+      <div class="cta-content reveal">
+        <p class="section-label" style="text-align:center;">Pronto para começar?</p>
+        <h2 class="section-title">Comece a aprender <span>hoje mesmo</span></h2>
+        <p class="section-sub">Acesse o HSystem Academy, escolha sua trilha e dê o próximo passo na gestão do seu negócio.</p>
+        <div class="cta-buttons">
+          <button class="btn-primary" style="padding:16px 36px; font-size:15px;">Acessar o Academy →</button>
+          <button class="btn-ghost" style="padding:16px 28px; font-size:15px;">Ver próximo webinar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="font-family:'Sora',sans-serif;font-weight:700;letter-spacing:2px;font-size:13px;margin-bottom:8px;">
+    <span style="color:#fff;">SYSTEM ACADEMY</span> <span style="color:var(--blue);">CLIENTES</span>
+  </div>
+  <p>Uma iniciativa da equipe de Customer Success · HSystem</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        // Stagger siblings
+        const siblings = [...el.parentElement.querySelectorAll('.reveal')];
+        const idx = siblings.indexOf(el);
+        el.style.transitionDelay = `${idx * 80}ms`;
+        el.classList.add('visible');
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
